@@ -11,8 +11,14 @@ const connection = new Connection("https://api.devnet.solana.com", commitment);
 
 (async () => {
     try {
-        // Start here
-        // const mint = ???
+        const mint = await createMint(
+            connection,
+            keypair, // Payer
+            keypair.publicKey, // Mint Authority
+            keypair.publicKey, // Freeze Authority (optional)
+            9 // Decimals
+        );
+        console.log("Mint Address: ", mint.toBase58());
     } catch(error) {
         console.log(`Oops, something went wrong: ${error}`)
     }
